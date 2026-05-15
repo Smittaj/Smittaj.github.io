@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shany Mahmudul Islam Taz — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --accent: #c9502a;
+    --muted: #7a7060;
+    --line: #d4cfc5;
+    --card: #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    border-right: 1px solid var(--line);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    max-width: 380px;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    width: fit-content;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+  .hero-cta svg { width: 14px; height: 14px; fill: currentColor; }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .hero-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .hero-fact-item {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+    padding-top: 1.2rem;
+  }
+
+  .hero-fact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-fact-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bobble 2s ease-in-out infinite;
+  }
+
+  @keyframes bobble {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ABOUT */
+  #about { background: var(--card); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-bio p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #3a3730;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-bio p:last-child { margin-bottom: 0; }
+
+  .about-sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+  .about-card {
+    border: 1px solid var(--line);
+    padding: 1.5rem;
+    background: var(--paper);
+  }
+
+  .about-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .cert-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .cert-dot {
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.55rem;
+  }
+
+  /* EXPERIENCE */
+  #experience { border-top: 1px solid var(--line); }
+
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .exp-item:first-child { border-top: none; }
+
+  .exp-meta { display: flex; flex-direction: column; gap: 0.3rem; padding-top: 0.15rem; }
+
+  .exp-date {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .exp-org {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: #3a3730;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--ink); color: var(--paper); border-top: 1px solid var(--line); }
+  #skills .section-title { color: var(--paper); }
+  #skills .section-line { background: rgba(245,240,232,0.15); }
+  #skills .section-num { color: #d4895a; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .skill-group-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #d4895a;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(245,240,232,0.15);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .skill-tag {
+    font-size: 0.85rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(245,240,232,0.2);
+    color: rgba(245,240,232,0.8);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-tag:hover {
+    border-color: #d4895a;
+    color: var(--paper);
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { border-top: 1px solid var(--line); }
+
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .achieve-card {
+    border: 1px solid var(--line);
+    padding: 2rem;
+    background: var(--card);
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .achieve-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+
+  .achieve-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .achieve-card:hover::before { height: 100%; }
+
+  .achieve-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .achieve-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+
+  .achieve-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  #contact { background: var(--card); border-top: 1px solid var(--line); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-left p {
+    font-size: 1.05rem;
+    color: #3a3730;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.9rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(6px);
+  }
+
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .contact-right {
+    padding-top: 0.5rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-detail:last-child { border-bottom: 1px solid var(--line); }
+
+  .contact-detail-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-detail-value {
+    font-size: 0.95rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    letter-spacing: 0.08em;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 6rem 1.5rem 2rem; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-right { padding: 2rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .achieve-grid { grid-template-columns: 1fr 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Shany M.I. Taz</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portfolio — 2025</p>
+    <h1 class="hero-name">
+      Shany<br>
+      Mahmudul<br>
+      <em>Islam Taz</em>
+    </h1>
+    <p class="hero-subtitle">
+      BBA student · Campus Ambassador · Author · Google-Certified Educator. 
+      Blending communication, creativity and leadership in everything I do.
+    </p>
+    <a href="#contact" class="hero-cta">
+      Get in touch
+      <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-facts">
+      <div class="hero-fact-item">
+        <span class="hero-fact-label">Currently at</span>
+        <span class="hero-fact-value">Army IBA, Sylhet — BBA</span>
+      </div>
+      <div class="hero-fact-item">
+        <span class="hero-fact-label">Role</span>
+        <span class="hero-fact-value">Campus Ambassador, Zeron Study Abroad</span>
+      </div>
+      <div class="hero-fact-item">
+        <span class="hero-fact-label">Published</span>
+        <span class="hero-fact-value">SAT Vocabulary Book — 1,000 Words A–Z</span>
+      </div>
+      <div class="hero-fact-item">
+        <span class="hero-fact-label">Certified by</span>
+        <span class="hero-fact-value">Google · HubSpot</span>
+      </div>
+      <div class="hero-fact-item">
+        <span class="hero-fact-label">Based in</span>
+        <span class="hero-fact-value">Sylhet, Bangladesh</span>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-bio fade-in">
+      <p>
+        I'm a motivated BBA student at Army Institute of Business Administration (Army IBA), Sylhet, affiliated with Bangladesh University of Professionals. My journey spans sales, creative writing, public speaking, and community engagement.
+      </p>
+      <p>
+        As a Google-Certified Educator at both Level 1 and Level 2, I bring a tech-forward mindset to everything I do — from event management to study abroad consulting. I'm also a self-published author, having written a comprehensive SAT vocabulary resource used for competitive exam preparation.
+      </p>
+      <p>
+        I thrive in dynamic environments where communication and organization intersect. Whether I'm representing an organization on campus, coordinating community health campaigns, or crafting learning resources — I bring intentionality and energy to every role.
+      </p>
+    </div>
+    <div class="about-sidebar fade-in">
+      <div class="about-card">
+        <p class="about-card-label">Certifications</p>
+        <div class="cert-list">
+          <div class="cert-item"><div class="cert-dot"></div><span>Google Certified Educator — Level 1 & Level 2</span></div>
+          <div class="cert-item"><div class="cert-dot"></div><span>Gemini Certified University Student & Educator — Google</span></div>
+          <div class="cert-item"><div class="cert-dot"></div><span>HubSpot Academy Digital Marketing Certified</span></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <p class="about-card-label">Education</p>
+        <div class="cert-list">
+          <div class="cert-item"><div class="cert-dot"></div><span><strong>BBA (General)</strong> — Army IBA, Sylhet (2025–Present)</span></div>
+          <div class="cert-item"><div class="cert-dot"></div><span>HSC – Science, Shahid M. Mansur Ali College, Pabna (2024)</span></div>
+          <div class="cert-item"><div class="cert-dot"></div><span>Dakhil – Science, Pabna Islamia Madrasah (2022)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <span class="exp-date">Jan 2026 – Present</span>
+        <span class="exp-org">Zeron Study Abroad<br>Army IBA, Sylhet</span>
+      </div>
+      <div>
+        <h3 class="exp-role">Campus Ambassador</h3>
+        <ul class="exp-bullets">
+          <li>Represent and promote Zeron Study Abroad services across the university campus</li>
+          <li>Build and maintain relationships between the organization and the student community</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <span class="exp-date">Aug 2025</span>
+        <span class="exp-org">Self-Published /<br>Independent</span>
+      </div>
+      <div>
+        <h3 class="exp-role">Author — SAT Vocabulary Book</h3>
+        <ul class="exp-bullets">
+          <li>Authored a comprehensive SAT vocabulary resource featuring 1,000 essential words from A–Z</li>
+          <li>Designed for competitive exam preparation with practical usage examples and contextual clarity</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <span class="exp-date">Jun 2021 – May 2024</span>
+        <span class="exp-org">Dip Into Style<br>Clothing Store</span>
+      </div>
+      <div>
+        <h3 class="exp-role">Sales Associate</h3>
+        <ul class="exp-bullets">
+          <li>Managed customer service and handled high-traffic retail environments</li>
+          <li>Applied sales techniques to consistently meet targets and drive customer satisfaction</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <span class="exp-date">Dec 16, 2025</span>
+        <span class="exp-org">Army IBA Art Club</span>
+      </div>
+      <div>
+        <h3 class="exp-role">Event Contributor — Bijoyer Kuasha Utshob</h3>
+        <ul class="exp-bullets">
+          <li>Contributed to one of the biggest winter festivals in Sylhet, hosted at Army IBA</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <span class="exp-date">Previous Experience</span>
+        <span class="exp-org">Uthshargo<br>Blood Donation NGO</span>
+      </div>
+      <div>
+        <h3 class="exp-role">Volunteer</h3>
+        <ul class="exp-bullets">
+          <li>Coordinated free blood test campaigns and community health awareness events</li>
+          <li>Supported blood donation drives and volunteer event coordination</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="fade-in">
+      <p class="skill-group-title">Technical Tools</p>
+      <div class="skill-tags">
+        <span class="skill-tag">MS Office</span>
+        <span class="skill-tag">Google Sheets</span>
+        <span class="skill-tag">Google Docs</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">CapCut</span>
+        <span class="skill-tag">Gemini AI</span>
+      </div>
+    </div>
+    <div class="fade-in">
+      <p class="skill-group-title">Professional</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Sales</span>
+        <span class="skill-tag">Public Speaking</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Creative Writing</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Time Management</span>
+        <span class="skill-tag">Adaptability</span>
+      </div>
+    </div>
+    <div class="fade-in">
+      <p class="skill-group-title">Languages</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Bangla — Native</span>
+        <span class="skill-tag">English — Intermediate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Achievements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achieve-grid">
+    <div class="achieve-card fade-in">
+      <div class="achieve-icon">🏆</div>
+      <h3 class="achieve-title">School Debating Runner-up</h3>
+      <p class="achieve-sub">Competitive academic debate</p>
+    </div>
+    <div class="achieve-card fade-in">
+      <div class="achieve-icon">🎙️</div>
+      <h3 class="achieve-title">Islamic Foundation District 1st Place</h3>
+      <p class="achieve-sub">Azan Competition</p>
+    </div>
+    <div class="achieve-card fade-in">
+      <div class="achieve-icon">🌍</div>
+      <h3 class="achieve-title">Climate Science Olympiad — Quarter Finalist</h3>
+      <p class="achieve-sub">2× qualifier, national-level competition</p>
+    </div>
+    <div class="achieve-card fade-in">
+      <div class="achieve-icon">📖</div>
+      <h3 class="achieve-title">Self-Published Author</h3>
+      <p class="achieve-sub">SAT Vocabulary Book — 1,000 words</p>
+    </div>
+    <div class="achieve-card fade-in">
+      <div class="achieve-icon">🎓</div>
+      <h3 class="achieve-title">Google Certified Educator</h3>
+      <p class="achieve-sub">Level 1 & Level 2 certified</p>
+    </div>
+    <div class="achieve-card fade-in">
+      <div class="achieve-icon">📣</div>
+      <h3 class="achieve-title">HubSpot Digital Marketing Certified</h3>
+      <p class="achieve-sub">HubSpot Academy</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-left fade-in">
+      <p>
+        Whether you're looking for a campus ambassador, a collaborator for creative projects, or someone with a proven track record in sales and event management — I'd love to connect.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:shanymahmudulislamtaz@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <span>shanymahmudulislamtaz@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/smit-taj" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <span>linkedin.com/in/smit-taj</span>
+        </a>
+        <a href="tel:+8801303217801" class="contact-link">
+          <div class="contact-link-icon">☎</div>
+          <span>+880 1303 217801</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right fade-in">
+      <div class="contact-detail">
+        <span class="contact-detail-label">Location</span>
+        <span class="contact-detail-value">Sylhet, Bangladesh</span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Currently</span>
+        <span class="contact-detail-value">BBA Student — Army IBA, Sylhet</span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Open to</span>
+        <span class="contact-detail-value">Internships, Collaborations, Ambassador Roles</span>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Response time</span>
+        <span class="contact-detail-value">Within 24 hours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Shany Mahmudul Islam Taz &nbsp;·&nbsp; Designed with intention</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
